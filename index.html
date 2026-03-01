@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Критический диаметр тепловой изоляции — сравнение 2 материалов</title>
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <header class="header">
+   <div class="header-inner">
+    <div class="logo-block">
+      <img src="./assets/urfu.png" alt="УрФУ" class="logo">
+    </div>
+    <div class="title-block">
+      <h1>Интерактивная модель критического диаметра слоя тепловой изоляции трубопровода</h1>       
+    </div>
+   </div>
+ </header>
+
+  <header class="header">   
+    <p class="subtitle">
+        Модель рассчитывает теплопотери цилиндрического трубопровода через слой тепловой изоляции и показывает эффект критического&nbsp;диаметра.<br>В&nbsp;режиме сравнения строятся две кривые Q(δ) для двух материалов на одном графике.
+        <p></p>
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- ЛЕВАЯ КОЛОНКА: параметры -->
+    <section class="card">
+      <h2>Параметры</h2>
+
+      <div class="grid2">
+        <!-- МАТЕРИАЛ 1 -->
+        <div class="subcard">
+          <div class="subhead">
+            <h3>Материал 1</h3>
+            <span class="badge b1">Q₁(δ)</span>
+          </div>
+
+          <div class="control">
+            <label for="k1">Теплопроводность λ₁ (Вт/(м·К))</label>
+            <div class="row">
+              <input id="k1" type="range" min="0.02" max="0.50" step="0.01" value="0.20">
+              <output id="k1Val">0.20</output>
+            </div>
+          </div>
+
+          <div class="control">
+            <label for="h1">Коэффициент теплоотдачи воздуха h₁ (Вт/(м²·К))</label>
+            <div class="row">
+              <input id="h1" type="range" min="2" max="50" step="1" value="10">
+              <output id="h1Val">10</output>
+            </div>
+          </div>
+
+          <div class="results mini">
+            <div class="result">
+              <div class="name">Критический диаметр dкр₁ (м)</div>
+              <div class="value" id="dCrit1">—</div>
+            </div>
+            <div class="result">
+              <div class="name">Критическая толщина δкр₁ (мм)</div>
+              <div class="value" id="deltaCrit1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- МАТЕРИАЛ 2 -->
+        <div class="subcard">
+          <div class="subhead">
+            <h3>Материал 2</h3>
+            <span class="badge b2">Q₂(δ)</span>
+          </div>
+
+          <div class="control">
+            <label for="k2">Теплопроводность λ₂ (Вт/(м·К))</label>
+            <div class="row">
+              <input id="k2" type="range" min="0.02" max="0.50" step="0.01" value="0.12">
+              <output id="k2Val">0.12</output>
+            </div>
+          </div>
+
+          <div class="control">
+            <label for="h2">Коэффициент теплоотдачи воздуха h₂ (Вт/(м²·К))</label>
+            <div class="row">
+              <input id="h2" type="range" min="2" max="50" step="1" value="10">
+              <output id="h2Val">10</output>
+            </div>
+          </div>
+
+          <div class="results mini">
+            <div class="result">
+              <div class="name">Критический диаметр dкр₂ (м)</div>
+              <div class="value" id="dCrit2">—</div>
+            </div>
+            <div class="result">
+              <div class="name">Критическая толщина δкр₂ (мм)</div>
+              <div class="value" id="deltaCrit2">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОБЩИЕ ПАРАМЕТРЫ -->
+      <div class="divider"></div>
+      <h3 class="blockTitle">Параметры трубы и температур</h3>
+
+      <div class="control">
+        <label for="D">Диаметр трубы D (м)</label>
+        <div class="row">
+          <input id="D" type="range" min="0.01" max="0.20" step="0.005" value="0.020">
+          <output id="DVal">0.020</output>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="Tin">Температура жидкости внутри трубы Tжид (°C)</label>
+        <div class="row">
+          <input id="Tin" type="range" min="0" max="200" step="1" value="100">
+          <output id="TinVal">100</output>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="Tout">Температура окружающего воздуха Tвозд (°C)</label>
+        <div class="row">
+          <input id="Tout" type="range" min="-40" max="60" step="1" value="20">
+          <output id="ToutVal">20</output>
+        </div>
+      </div>
+
+      <div class="hint" id="hintText">
+        —
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА: схема -->
+    <aside class="card illustration">
+      <h2>Схема</h2>
+
+      <div class="imgBox">
+        <img src="./assets/pipe.png" alt="Схема тепловой изоляции трубы">
+      </div>
+
+      <div class="formula">
+        <div><b>Критический радиус:</b> r<sub>кр</sub> = λ / h</div>
+        <div><b>Критический диаметр:</b> d<sub>кр</sub> = 2λ / h</div>
+        <div class="small">
+          Для сравнения двух материалов r<sub>кр</sub>, d<sub>кр</sub>, δ<sub>кр</sub> считаются отдельно для (λ₁,h₁) и (λ₂,h₂),
+          а труба и температуры общие.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ГРАФИК -->
+  <section class="card chartCard">
+    <h2>Зависимость теплопотерь Q от толщины тепловой изоляции δ (две кривые)</h2>
+
+    <div class="chartWrap">
+      <canvas id="chart"></canvas>
+    </div>
+    
+  </section>
+
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-note">
+      Учебная модель: теплопроводность через цилиндрическую тепловую изоляцию + конвекция с наружной поверхности (на 1 м длины).
+    </div>
+
+    <div class="footer-author">
+       &copy; Лавров Владислав Васильевич, Гурин Иван Александрович, Усков Даниил Евгеньевич, Спирин Николай Александрович 
+      <br> кафедра "Теплофизика и информатика в металлургии", институт новых материалов и технологий,<br>УрФУ (г.&nbsp;Екатеринбург), 2026&nbsp;год
+    </div>
+   </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
