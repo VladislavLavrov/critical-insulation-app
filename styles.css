@@ -294,3 +294,38 @@ output{
   font-weight: 500;
   line-height: 1.4;
 }
+/* ===== MODEL ASSUMPTIONS ===== */
+.assumptionsCard{
+  max-width: 1200px;
+  margin: 0 auto 18px;
+}
+
+.assumptions{
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfcff;
+  padding: 10px 12px;
+}
+
+.assumptions summary{
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  list-style-position: inside;
+}
+
+.assumptions summary::marker,
+.assumptions summary::-webkit-details-marker{
+  color: var(--b1);
+}
+
+.assumptions ol{
+  margin: 10px 0 2px 20px;
+  padding: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.assumptions li + li{
+  margin-top: 6px;
+}
